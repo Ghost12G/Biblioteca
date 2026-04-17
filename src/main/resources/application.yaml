@@ -1,0 +1,39 @@
+server:
+  servlet:
+    context-path: /api/v1
+  port: 8080
+
+spring:
+  application:
+    name: ms-biblioteca
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bd_biblioteca?currentSchema=bd_biblioteca
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      minimum-idle: 3
+      max-lifetime: 180000
+
+  main:
+    allow-bean-definition-overriding: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+logging:
+  level:
+    root: INFO
+    pe.edu.idat.gestion.app.ms.biblioteca: DEBUG
+
+jwt:
+  secret: eyJhbGciOiJIUzUxMiJ9eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6ImJpYmxpb3RlY2FhcGkiLCJpYXQiOjE1MTYyMzkwMjJ9
+  expiration: 86400000
